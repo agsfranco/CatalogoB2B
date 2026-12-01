@@ -11,5 +11,11 @@ namespace CatalogoB2B.Infrastructure.Context
         public DbSet<Produto> Produtos { get; set; }
 
         public CatalogoDbContext(DbContextOptions<CatalogoDbContext> options) : base(options) { }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(CatalogoDbContext).Assembly);
+            base.OnModelCreating(modelBuilder);
+        }
     }
 }
