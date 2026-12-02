@@ -17,10 +17,11 @@ namespace CatalogoB2B.Infrastructure.Repositories
             _dbSet = context.Set<T>();
         }
 
-        public async Task AdicionarAsync(T entidade)
+        public async Task<Guid> AdicionarAsync(T entidade)
         {
             _dbSet.Add(entidade);
             await _context.SaveChangesAsync();
+            return entidade.Id;
         }
 
         public async Task AtualizarAsync(T entidade)

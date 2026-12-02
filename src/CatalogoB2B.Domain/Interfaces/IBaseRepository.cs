@@ -7,10 +7,8 @@ namespace CatalogoB2B.Domain.Interfaces
     {
         Task<T?> ObterPorIdAsync(Guid id);
         Task<IEnumerable<T>> ListarAsync(StatusFiltro statusFiltro = StatusFiltro.Ativos);
-        Task AdicionarAsync(T entidade);
+        Task<Guid> AdicionarAsync(T entidade);
         Task AtualizarAsync(T entidade);
         Task RemoverAsync(Guid id);
-        Task AtivarAsync(Guid id);
-        Task InativarAsync(Guid id);
     }
 }
