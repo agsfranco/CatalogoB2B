@@ -3,9 +3,9 @@ using FluentValidation;
 
 namespace CatalogoB2B.Application.Validators.Categorias
 {
-    public class CriarCategoriaValidator : AbstractValidator<AdicionarCategoriaDto>
+    public class AdicionarCategoriaValidator : AbstractValidator<AdicionarCategoriaDto>
     {
-        public CriarCategoriaValidator()
+        public AdicionarCategoriaValidator()
         {
             RuleFor(x => x.Nome)
                 .NotEmpty().WithMessage("O campo {PropertyName} é obrigatório!")

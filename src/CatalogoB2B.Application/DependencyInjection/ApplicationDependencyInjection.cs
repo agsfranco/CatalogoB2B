@@ -14,6 +14,7 @@ namespace CatalogoB2B.Application.DependencyInjection
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
             services.AddScoped<ICategoriaService, CategoriaService>();
+            services.AddScoped<IProdutoService, ProdutoService>();
             
             services.AddAutoMapper(cfg => 
             { 
