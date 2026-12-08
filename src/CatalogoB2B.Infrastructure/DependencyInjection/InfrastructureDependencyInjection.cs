@@ -1,5 +1,7 @@
+using CatalogoB2B.Application.Interfaces;
 using CatalogoB2B.Domain.Interfaces;
 using CatalogoB2B.Infrastructure.Context;
+using CatalogoB2B.Infrastructure.ExternalServices;
 using CatalogoB2B.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -17,6 +19,7 @@ namespace CatalogoB2B.Infrastructure.DependencyInjection
             services.AddScoped<ICategoriaRepository, CategoriaRepository>();
             services.AddScoped<IProdutoRepository, ProdutoRepository>();
             services.AddScoped<IFornecedorRepository, FornecedorRepository>();
+            services.AddHttpClient<ICepService,CepService>();
 
             return services;
         }

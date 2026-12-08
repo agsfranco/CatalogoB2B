@@ -2,7 +2,7 @@ using CatalogoB2B.Domain.Enums;
 
 namespace CatalogoB2B.Application.DTOs.Enderecos
 {
-    public record ViaCepResponseDto
+    public record CepResponseDto
     (
         string? CEP,
         string? Logradouro,
