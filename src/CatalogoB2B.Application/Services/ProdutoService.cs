@@ -73,6 +73,11 @@ namespace CatalogoB2B.Application.Services
 
             Produto produto = await ObterProdutoPorIdAsync(produtoDto.Id);
 
+            if (!produto.Ativo)
+            {
+                throw new DomainException("O produto a ser atualizado está inativo.");
+            }
+
             produto.CodigoSKU = produtoDto.CodigoSKU;
             produto.Nome = produtoDto.Nome;
             produto.DescricaoTecnica = produtoDto.DescricaoTecnica;
@@ -87,7 +92,6 @@ namespace CatalogoB2B.Application.Services
 
         public async Task RemoverAsync(Guid id)
         {
-            await ObterProdutoPorIdAsync(id);
             await _produtoRepository.RemoverAsync(id);
         }
         
@@ -117,7 +121,7 @@ namespace CatalogoB2B.Application.Services
             Produto? produto = await _produtoRepository.ObterPorIdAsync(id);
             if (throwException && produto is null)
             {
-                throw new DomainException("Produto não encontrada.");
+                throw new DomainException("Produto não encontrado.");
             }
 
             return produto;

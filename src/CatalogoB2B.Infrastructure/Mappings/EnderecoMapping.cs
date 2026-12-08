@@ -11,7 +11,7 @@ namespace CatalogoB2B.Infrastructure.Mappings
             base.Configure(builder);
 
             builder.ToTable("Enderecos");
-
+            builder.Property(e => e.TipoEndereco).IsRequired();
             builder.Property(e => e.Logradouro).HasMaxLength(200).IsRequired();
             builder.Property(e => e.Numero).HasMaxLength(20).IsRequired();
             builder.Property(e => e.Complemento).HasMaxLength(100);

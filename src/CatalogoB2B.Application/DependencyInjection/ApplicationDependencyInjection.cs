@@ -15,6 +15,7 @@ namespace CatalogoB2B.Application.DependencyInjection
 
             services.AddScoped<ICategoriaService, CategoriaService>();
             services.AddScoped<IProdutoService, ProdutoService>();
+            services.AddScoped<IFornecedorService, FornecedorService>();
             
             services.AddAutoMapper(cfg => 
             { 

@@ -7,5 +7,8 @@ namespace CatalogoB2B.Domain.Interfaces
         Task<Fornecedor?> ObterComEnderecoPorIdAsync(Guid id);
         Task<Fornecedor?> ObterComEnderecoPorDocumentoAsync(string documento);
         Task<Fornecedor?> ObterPorDocumentoAsync(string documento);
+        Task<Guid> AdicionarEnderecoAsync(Endereco endereco);
+        Task AtualizarEnderecoAsync(Endereco endereco);
+        Task RemoverEnderecoAsync(Guid id);
     }
 }
