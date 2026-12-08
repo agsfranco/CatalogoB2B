@@ -1,6 +1,7 @@
 using CatalogoB2B.Application.DependencyInjection;
 using CatalogoB2B.Infrastructure.DependencyInjection;
 using CatalogoB2B.Api.DependencyInjection;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +18,7 @@ app.UseExceptionHandler();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
 app.UseHttpsRedirection();
