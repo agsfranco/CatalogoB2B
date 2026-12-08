@@ -1,4 +1,5 @@
 using CatalogoB2B.Api.ExceptionHandlers;
+using CatalogoB2B.Api.Filters;
 
 namespace CatalogoB2B.Api.DependencyInjection
 {
@@ -8,6 +9,7 @@ namespace CatalogoB2B.Api.DependencyInjection
         {
             services.AddExceptionHandler<GlobalExceptionHandler>();
             services.AddProblemDetails();
+            services.AddControllers(options => options.Filters.Add<ValidationFilter>());
 
             return services;
         }
