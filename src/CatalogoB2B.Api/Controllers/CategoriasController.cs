@@ -22,7 +22,7 @@ namespace CatalogoB2B.Api.Controllers
             var categoria = await _categoriaService.ObterPorIdAsync(id);
             if (categoria is null)
             {
-                return NotFound(id);
+                return NotFound();
             }
             else
             {
@@ -31,9 +31,9 @@ namespace CatalogoB2B.Api.Controllers
         }
 
         [HttpGet]
-        public async Task<IEnumerable<CategoriaResponseDto>> Listar([FromQuery] StatusFiltro statusFiltro = StatusFiltro.Ativos)
+        public async Task<ActionResult<IEnumerable<CategoriaResponseDto>>> Listar([FromQuery] StatusFiltro statusFiltro = StatusFiltro.Ativos)
         {
-            return await _categoriaService.ListarAsync(statusFiltro);
+            return Ok(await _categoriaService.ListarAsync(statusFiltro));
         }
 
         [HttpPost]

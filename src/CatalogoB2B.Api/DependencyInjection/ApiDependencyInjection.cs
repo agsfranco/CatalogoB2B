@@ -9,8 +9,11 @@ namespace CatalogoB2B.Api.DependencyInjection
         {
             services.AddExceptionHandler<GlobalExceptionHandler>();
             services.AddProblemDetails();
-            services.AddControllers(options => options.Filters.Add<ValidationFilter>());
-
+            services.AddControllers(options =>
+            {
+                options.Filters.Add<ValidationFilter>();
+                options.SuppressAsyncSuffixInActionNames = false;
+            });
             return services;
         }
     }

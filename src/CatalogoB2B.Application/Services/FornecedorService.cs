@@ -88,14 +88,44 @@ namespace CatalogoB2B.Application.Services
             await _fornecedorRepository.RemoverAsync(id);
         }
 
-        public async Task<Guid> AdicionarEnderecoAsync(AdicionarEnderecoDto endereco)
+        public async Task AtivarAsync(Guid id)
         {
-            return await _fornecedorRepository.AdicionarEnderecoAsync(_mapper.Map<Endereco>(endereco));
+            Fornecedor fornecedor = (await ObterFornecedorComEnderecoPorIdAsync(id))!;
+            fornecedor.Ativar();
+            if (fornecedor.Enderecos is not null && fornecedor.Enderecos.Any())
+            {
+                foreach (Endereco endereco in fornecedor.Enderecos)
+                {
+                    if (endereco is not null) endereco.Ativar();
+                }
+            }            
+
+            await _fornecedorRepository.AtualizarAsync(fornecedor);
+        }
+
+        public async Task InativarAsync(Guid id)
+        {
+            Fornecedor fornecedor = (await ObterFornecedorComEnderecoPorIdAsync(id))!;
+            fornecedor.Inativar();
+            if (fornecedor.Enderecos is not null && fornecedor.Enderecos.Any())
+            {
+                foreach (Endereco endereco in fornecedor.Enderecos)
+                {
+                    if (endereco is not null) endereco.Inativar();
+                }
+            }
+
+            await _fornecedorRepository.AtualizarAsync(fornecedor);
+        }        
+
+        public async Task<Guid> AdicionarEnderecoAsync(AdicionarEnderecoDto enderecoDto)
+        {
+            return await _fornecedorRepository.AdicionarEnderecoAsync(_mapper.Map<Endereco>(enderecoDto));
         }
         
-        public async Task AtualizarEnderecoAsync(AtualizarEnderecoDto endereco)
+        public async Task AtualizarEnderecoAsync(AtualizarEnderecoDto enderecoDto)
         {
-            await _fornecedorRepository.AtualizarEnderecoAsync(_mapper.Map<Endereco>(endereco));
+            await _fornecedorRepository.AtualizarEnderecoAsync(_mapper.Map<Endereco>(enderecoDto));
         }
 
         public async Task RemoverEnderecoAsync(Guid id)
@@ -117,6 +147,17 @@ namespace CatalogoB2B.Application.Services
         private async Task<Fornecedor?> ObterFornecedorPorDocumentoAsync(string documento, bool throwException = true)
         {
             Fornecedor? fornecedor = await _fornecedorRepository.ObterPorDocumentoAsync(documento);
+            if (throwException && fornecedor is null)
+            {
+                throw new DomainException("Fornecedor não encontrado.");
+            }
+
+            return fornecedor;
+        }
+
+        private async Task<Fornecedor?> ObterFornecedorComEnderecoPorIdAsync(Guid id, bool throwException = true)
+        {
+            Fornecedor? fornecedor = await _fornecedorRepository.ObterComEnderecoPorIdAsync(id);
             if (throwException && fornecedor is null)
             {
                 throw new DomainException("Fornecedor não encontrado.");

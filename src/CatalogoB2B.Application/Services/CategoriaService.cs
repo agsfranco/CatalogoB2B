@@ -36,7 +36,7 @@ namespace CatalogoB2B.Application.Services
 
         public async Task AtualizarAsync(AtualizarCategoriaDto categoriaDto)
         {
-            Categoria categoria = await ObterCategoriaPorIdAsync(categoriaDto.Id);
+            Categoria categoria = (await ObterCategoriaPorIdAsync(categoriaDto.Id))!;
 
             categoria.Nome = categoriaDto.Nome;
             await _categoriaRepository.AtualizarAsync(categoria);
@@ -50,7 +50,7 @@ namespace CatalogoB2B.Application.Services
         
         public async Task AtivarAsync(Guid id)
         {
-            Categoria categoria = await ObterCategoriaPorIdAsync(id);
+            Categoria categoria = (await ObterCategoriaPorIdAsync(id))!;
 
             categoria.Ativar();
             await _categoriaRepository.AtualizarAsync(categoria);
@@ -58,15 +58,10 @@ namespace CatalogoB2B.Application.Services
         
         public async Task InativarAsync(Guid id)
         {
-            Categoria categoria = await ObterCategoriaPorIdAsync(id);
+            Categoria categoria = (await ObterCategoriaPorIdAsync(id))!;
             
             categoria.Inativar();
             await _categoriaRepository.AtualizarAsync(categoria);
-        }
-
-        private async Task<Categoria> ObterCategoriaPorIdAsync(Guid id)
-        {
-            return (await ObterCategoriaPorIdAsync(id, true))!;
         }
 
         private async Task<Categoria?> ObterCategoriaPorIdAsync(Guid id, bool throwException = true)

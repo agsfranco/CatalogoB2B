@@ -15,15 +15,13 @@ namespace CatalogoB2B.Infrastructure.Repositories
 
         public async Task<Fornecedor?> ObterComEnderecoPorDocumentoAsync(string documento)
         {
-            return await _dbSet.AsNoTracking()
-                               .Include(f => f.Enderecos)
+            return await _dbSet.Include(f => f.Enderecos)
                                .FirstOrDefaultAsync(f => f.Documento == documento);            
         }
 
         public async Task<Fornecedor?> ObterComEnderecoPorIdAsync(Guid id)
         {
-            return await _dbSet.AsNoTracking()
-                               .Include(f => f.Enderecos)
+            return await _dbSet.Include(f => f.Enderecos)
                                .FirstOrDefaultAsync(f => f.Id == id);
         }
 

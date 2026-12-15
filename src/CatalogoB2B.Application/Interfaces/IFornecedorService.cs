@@ -11,11 +11,13 @@ namespace CatalogoB2B.Application.Interfaces
         Task<Guid> AdicionarAsync(AdicionarFornecedorDto fornecedorDto);
         Task AtualizarAsync(AtualizarFornecedorDto fornecedorDto);
         Task RemoverAsync(Guid id);
+        Task AtivarAsync(Guid id);
+        Task InativarAsync(Guid id);
         Task<FornecedorResponseDto?> ObterComEnderecoPorIdAsync(Guid id);
         Task<FornecedorResponseDto?> ObterComEnderecoPorDocumentoAsync(string documento);
         Task<FornecedorResponseDto?> ObterPorDocumentoAsync(string documento);
-        Task<Guid> AdicionarEnderecoAsync(AdicionarEnderecoDto endereco);
-        Task AtualizarEnderecoAsync(AtualizarEnderecoDto endereco);
+        Task<Guid> AdicionarEnderecoAsync(AdicionarEnderecoDto enderecoDto);
+        Task AtualizarEnderecoAsync(AtualizarEnderecoDto enderecoDto);
         Task RemoverEnderecoAsync(Guid id);
     }
 }
