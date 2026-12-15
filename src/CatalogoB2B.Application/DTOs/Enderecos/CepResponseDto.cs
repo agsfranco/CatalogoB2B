@@ -1,4 +1,4 @@
-using CatalogoB2B.Domain.Enums;
+using System.Text.Json.Serialization;
 
 namespace CatalogoB2B.Application.DTOs.Enderecos
 {
@@ -10,6 +10,7 @@ namespace CatalogoB2B.Application.DTOs.Enderecos
         string? Bairro,
         string? Localidade,
         string? Uf,
-        bool? Erro
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        string? Erro
     );
 }

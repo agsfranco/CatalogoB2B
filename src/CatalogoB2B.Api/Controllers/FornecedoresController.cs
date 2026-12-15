@@ -3,6 +3,7 @@ using CatalogoB2B.Application.DTOs.Fornecedores;
 using CatalogoB2B.Application.Interfaces;
 using CatalogoB2B.Domain.Enums;
 using Microsoft.AspNetCore.Mvc;
+using System.Text.RegularExpressions;
 
 namespace CatalogoB2B.Api.Controllers
 {
@@ -11,10 +12,12 @@ namespace CatalogoB2B.Api.Controllers
     public class FornecedoresController : ControllerBase
     {
         private readonly IFornecedorService _fornecedorService;
+        private readonly ICepService _cepService;
 
-        public FornecedoresController(IFornecedorService fornecedorService)
+        public FornecedoresController(IFornecedorService fornecedorService, ICepService cepService)
         {
             _fornecedorService = fornecedorService;
+            _cepService = cepService;
         }
 
         [HttpGet("{id:guid}")]
@@ -73,7 +76,27 @@ namespace CatalogoB2B.Api.Controllers
         {
             await _fornecedorService.InativarAsync(id);
             return NoContent();
-        }        
+        }
+
+        [HttpGet("cep/{cep}")]
+        public async Task<ActionResult<CepResponseDto>> ConsultaCep(string cep)
+        {
+            var cepNormalizado = CepValidator.Normalizar(cep);
+            if (cepNormalizado == null)
+            {
+                return BadRequest("O CEP informado não está em um formato válido.");
+            }
+
+            var result = await _cepService.ConsultarCepAsync(cepNormalizado);
+            if (result == null || string.Equals(result.Erro, "true", StringComparison.OrdinalIgnoreCase))
+            {
+                return NotFound();
+            }
+            else
+            {
+                return Ok(result);
+            }
+        }
 
         [HttpGet("{id:guid}/enderecos")]
         public async Task<ActionResult<FornecedorResponseDto?>> ObterComEnderecoPorIdAsync(Guid id)
@@ -141,4 +164,28 @@ namespace CatalogoB2B.Api.Controllers
             return NoContent();
         }
     }
+
+    public static partial class CepValidator
+    {
+        [GeneratedRegex(@"^\d{8}$")]
+        private static partial Regex SomenteDigitosRegex();
+
+        public static bool EhFormatoValido(string? cep)
+        {
+            if (string.IsNullOrWhiteSpace(cep))
+                return false;
+
+            var digitos = new string(cep.Where(char.IsDigit).ToArray());
+            return SomenteDigitosRegex().IsMatch(digitos);
+        }
+
+        public static string? Normalizar(string? cep)
+        {
+            if (!EhFormatoValido(cep))
+                return null;
+
+            return new string(cep!.Where(char.IsDigit).ToArray());
+        }
+    }
+
 }
