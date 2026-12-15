@@ -18,7 +18,10 @@ namespace CatalogoB2B.Infrastructure.Mappings
             builder.Property(p => p.Nome).HasMaxLength(100).IsRequired();
             builder.Property(p => p.DescricaoTecnica).HasMaxLength(255);
             builder.Property(p => p.Preco).HasPrecision(18,2);
-            builder.Property(p => p.UnidadeMedida).IsRequired();
+            builder.Property(p => p.UnidadeMedida)
+                   .HasConversion<string>()
+                   .HasMaxLength(2)
+                   .IsRequired();
             builder.Property(p => p.Estoque).HasPrecision(18,4);
 
             builder.HasOne(p => p.Fornecedor)

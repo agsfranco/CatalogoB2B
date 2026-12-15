@@ -16,7 +16,7 @@ partial class CatalogoDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261201131637_MigrationInicial";
+    public override string LastMigrationId => "20261215171811_SalvarEnumSigla";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -78,8 +78,10 @@ partial class CatalogoDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
-                b.Property<int>("Estado")
-                    .HasColumnType("int");
+                b.Property<string>("Estado")
+                    .IsRequired()
+                    .HasMaxLength(2)
+                    .HasColumnType("nvarchar(2)");
 
                 b.Property<Guid>("FornecedorId")
                     .HasColumnType("uniqueidentifier");
@@ -192,8 +194,10 @@ partial class CatalogoDbContextModelSnapshot : ModelSnapshot
                     .HasPrecision(18, 2)
                     .HasColumnType("decimal(18,2)");
 
-                b.Property<int>("UnidadeMedida")
-                    .HasColumnType("int");
+                b.Property<string>("UnidadeMedida")
+                    .IsRequired()
+                    .HasMaxLength(2)
+                    .HasColumnType("nvarchar(2)");
 
                 b.HasKey("Id");
 
