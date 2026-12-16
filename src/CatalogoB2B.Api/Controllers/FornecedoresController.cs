@@ -28,10 +28,7 @@ namespace CatalogoB2B.Api.Controllers
             {
                 return NotFound();
             }
-            else
-            {
-                return Ok(fornecedor);
-            }
+            return Ok(fornecedor);
         }
 
         [HttpGet]
@@ -92,10 +89,7 @@ namespace CatalogoB2B.Api.Controllers
             {
                 return NotFound();
             }
-            else
-            {
-                return Ok(result);
-            }
+            return Ok(result);
         }
 
         [HttpGet("{id:guid}/enderecos")]
@@ -106,10 +100,7 @@ namespace CatalogoB2B.Api.Controllers
             {
                 return NotFound();
             }
-            else
-            {
-                return Ok(fornecedor);
-            }
+            return Ok(fornecedor);
         }
         
         [HttpGet("documento/{documento}/enderecos")]
@@ -120,10 +111,7 @@ namespace CatalogoB2B.Api.Controllers
             {
                 return NotFound();
             }
-            else
-            {
-                return Ok(fornecedor);
-            }
+            return Ok(fornecedor);
         }
 
         [HttpGet("documento/{documento}")]
@@ -134,10 +122,7 @@ namespace CatalogoB2B.Api.Controllers
             {
                 return NotFound();
             }
-            else
-            {
-                return Ok(fornecedor);
-            } 
+            return Ok(fornecedor);
         }
 
         [HttpPost("enderecos")]

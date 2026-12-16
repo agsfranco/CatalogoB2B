@@ -14,7 +14,6 @@ namespace CatalogoB2B.Application.Interfaces
         Task InativarAsync(Guid id);
         Task<ProdutoResponseDto?> ObterPorCodigoSKUAsync(string codigoSKU);
         Task<IEnumerable<ProdutoResponseDto>> ObterPorFornecedorIdAsync(Guid fornecedorId, StatusFiltro statusFiltro = StatusFiltro.Ativos);
-        Task<IEnumerable<ProdutoResponseDto>> ObterPorCategoriaIdAsync(Guid categoriaId, StatusFiltro statusFiltro = StatusFiltro.Ativos);
-        
+        Task<IEnumerable<ProdutoResponseDto>> ObterPorCategoriaIdAsync(Guid categoriaId, StatusFiltro statusFiltro = StatusFiltro.Ativos);        
     }
 }

@@ -24,10 +24,7 @@ namespace CatalogoB2B.Api.Controllers
             {
                 return NotFound();
             }
-            else
-            {
-                return Ok(categoria);
-            }
+            return Ok(categoria);
         }
 
         [HttpGet]
