@@ -1,9 +1,10 @@
 using CatalogoB2B.Domain.Entities;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace CatalogoB2B.Infrastructure.Context
 {
-    public class CatalogoDbContext: DbContext
+    public class CatalogoDbContext: IdentityDbContext
     {
         public DbSet<Categoria> Categorias { get; set; }
         public DbSet<Endereco> Enderecos { get; set; }
@@ -14,6 +15,8 @@ namespace CatalogoB2B.Infrastructure.Context
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+            
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(CatalogoDbContext).Assembly);
             base.OnModelCreating(modelBuilder);
         }
