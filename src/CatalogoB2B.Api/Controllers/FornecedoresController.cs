@@ -2,11 +2,13 @@ using CatalogoB2B.Application.DTOs.Enderecos;
 using CatalogoB2B.Application.DTOs.Fornecedores;
 using CatalogoB2B.Application.Interfaces;
 using CatalogoB2B.Domain.Enums;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.RegularExpressions;
 
 namespace CatalogoB2B.Api.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/fornecedores")]
     public class FornecedoresController : ControllerBase

@@ -1,10 +1,12 @@
 using CatalogoB2B.Application.DTOs.Produtos;
 using CatalogoB2B.Application.Interfaces;
 using CatalogoB2B.Domain.Enums;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CatalogoB2B.Api.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/produtos")]
     public class ProdutosController : ControllerBase

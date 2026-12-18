@@ -66,8 +66,8 @@ namespace CatalogoB2B.Infrastructure.Services
             var expiracao = DateTime.UtcNow.AddHours(2);
 
             var token = new JwtSecurityToken(
-                issuer: _configuration["Jwt:Issuer"],
-                audience: _configuration["Jwt:Audience"],
+                issuer: _configuration["Jwt:Issuer"] ?? "CatalogoB2B",
+                audience: _configuration["Jwt:Audience"] ?? "CatalogoB2B.Clientes",
                 claims: claims,
                 expires: expiracao,
                 signingCredentials: credentials
